@@ -50,7 +50,7 @@ It should be considered the single source of truth for implementation priorities
 | ID       | Epic                         | Priority | Status      |
 | -------- | ---------------------------- | -------- | ----------- |
 | EPIC-001 | Project Foundation           | P0       | ✅ Done      |
-| EPIC-002 | Document Processing          | P0       | Not Started |
+| EPIC-002 | Document Processing          | P0       | ✅ Done      |
 | EPIC-003 | Embeddings & Vector Database | P0       | Not Started |
 | EPIC-004 | Retrieval Pipeline (RAG)     | P0       | Not Started |
 | EPIC-005 | Local LLM Integration        | P0       | Not Started |
@@ -100,7 +100,7 @@ Technical Tasks
 
 ---
 
-# EPIC-002 — Document Processing
+# EPIC-002 — Document Processing ✅ Done
 
 ## Goal
 
@@ -108,33 +108,34 @@ Load and process supported document types.
 
 ### Features
 
-* PDF Loader
-* DOCX Loader
-* TXT Loader
-* Markdown Loader
-* HTML Loader
-* Metadata Extraction
+* ✅ PDF Loader
+* ✅ DOCX Loader
+* ✅ TXT Loader
+* ✅ Markdown Loader
+* ✅ HTML Loader
+* ✅ JSON Loader
+* ✅ Metadata Extraction
 
 ### User Stories
 
-US-002
+**US-002** — Status: ✅ Done
 
 As a user, I want the assistant to read PDF manuals.
 
-US-003
+**US-003** — Status: ✅ Done
 
 As a user, I want Word documents indexed.
 
-US-004
+**US-004** — Status: ✅ Done
 
 As a user, I want Markdown documentation indexed.
 
 Acceptance Criteria
 
-* Documents successfully parsed
-* Metadata extracted
-* Errors logged
-* Unsupported formats skipped safely
+* ✅ Documents successfully parsed
+* ✅ Metadata extracted
+* ✅ Errors logged
+* ✅ Unsupported formats skipped safely
 
 ---
 
@@ -505,7 +506,7 @@ The MVP must support:
 | Release | Target Features                 | Status      |
 | ------- | ------------------------------- | ----------- |
 | v0.1    | Project foundation              | ✅ Done      |
-| v0.2    | Document processing             | Not Started | Not Started |
+| v0.2    | Document processing             | ✅ Done      |
 | v0.3    | Embeddings + ChromaDB           | Not Started |
 | v0.4    | Semantic search                 | Not Started |
 | v0.5    | RAG pipeline                    | Not Started |
