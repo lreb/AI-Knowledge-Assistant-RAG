@@ -1,0 +1,283 @@
+# AI Knowledge Assistant
+
+A local-first AI assistant that indexes technical documents and answers engineering questions using Retrieval-Augmented Generation (RAG), a local LLM, and an intelligent LangGraph agent.
+
+---
+
+## Features
+
+- Semantic search over local PDF, DOCX, Markdown, and HTML documents
+- Source citations (document + page) for every answer
+- Fully offline — no data leaves the machine
+- Optional Internet search when local knowledge is insufficient
+- Modular architecture — swap models, vector stores, or loaders independently
+
+---
+
+## Technology Stack
+
+| Layer              | Technology          |
+|--------------------|---------------------|
+| Language           | Python 3.12+        |
+| LLM Runtime        | Ollama              |
+| Language Model     | Qwen3 8B            |
+| Embedding Model    | nomic-embed-text    |
+| Vector Database    | ChromaDB            |
+| RAG Framework      | LlamaIndex          |
+| Agent Framework    | LangGraph           |
+| API                | FastAPI             |
+| Configuration      | Pydantic Settings   |
+| Logging            | Loguru              |
+| Testing            | Pytest              |
+
+---
+
+## Prerequisites
+
+| Requirement | Version  | Notes |
+|-------------|----------|-------|
+| Python      | 3.12+    | [python.org](https://www.python.org/downloads/) |
+| Ollama      | latest   | [ollama.com](https://ollama.com) |
+| uv          | latest   | [docs.astral.sh/uv](https://docs.astral.sh/uv/getting-started/installation/) |
+| Tesseract   | 5+       | Required only for scanned PDFs |
+
+> **Tip:** `uv` is the recommended package manager — it is significantly faster than pip and handles virtual environments automatically.
+
+---
+
+## 1. Install Ollama
+
+Download and install Ollama from [ollama.com](https://ollama.com), then start the server:
+
+```bash
+ollama serve
+```
+
+Pull the required models (only needed once):
+
+```bash
+ollama pull qwen3:8b
+ollama pull nomic-embed-text
+```
+
+Verify Ollama is running:
+
+```bash
+curl http://localhost:11434
+# Expected: Ollama is running
+```
+
+---
+
+## 2. Install uv
+
+**Windows (PowerShell):**
+
+```powershell
+powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
+```
+
+**macOS / Linux:**
+
+```bash
+curl -LsSf https://astral.sh/uv/install.sh | sh
+```
+
+---
+
+## 3. Clone and Set Up the Project
+
+```bash
+git clone <repo-url>
+cd knowledge-assistant
+```
+
+Create a virtual environment and install all development dependencies:
+
+```bash
+uv venv
+uv pip install -e ".[dev]"
+```
+
+To install document processing support as well:
+
+```bash
+uv pip install -e ".[dev,document]"
+```
+
+To install everything at once:
+
+```bash
+uv pip install -e ".[all,dev]"
+```
+
+> The virtual environment is created at `.venv/`. Activate it with:
+> - **Windows:** `.venv\Scripts\activate`
+> - **macOS/Linux:** `source .venv/bin/activate`
+
+---
+
+## 4. Configure Environment
+
+Copy the template and edit the values:
+
+```bash
+# Windows
+copy .env.example .env
+
+# macOS / Linux
+cp .env.example .env
+```
+
+Key settings in `.env`:
+
+```env
+OLLAMA_BASE_URL=http://localhost:11434   # Ollama server URL
+OLLAMA_LLM_MODEL=qwen3:8b               # LLM model name
+OLLAMA_EMBED_MODEL=nomic-embed-text      # Embedding model name
+KNOWLEDGE_DIR=./knowledge               # Path to your documents
+CHUNK_SIZE=800                          # Characters per chunk
+TOP_K=5                                 # Number of retrieved chunks
+LOG_LEVEL=INFO                          # DEBUG | INFO | WARNING | ERROR
+```
+
+---
+
+## 5. Install Pre-commit Hooks
+
+```bash
+pre-commit install
+```
+
+This runs Ruff and Black automatically on every `git commit`.
+
+---
+
+## 6. Add Your Documents
+
+Place PDF, DOCX, Markdown, or TXT files inside the `knowledge/` folder:
+
+```
+knowledge/
+├── Automotive/
+│   └── Toyota/
+├── Software/
+│   ├── DotNet/
+│   ├── Angular/
+│   └── SQL/
+├── Manuals/
+└── Notes/
+```
+
+---
+
+## Running the Application
+
+> **Note:** The API and indexing pipeline are implemented in upcoming releases (v0.2–v0.6). The commands below will be available once those phases are complete.
+
+```bash
+# Start the FastAPI server (available from v0.6)
+uvicorn app.api.main:app --reload --port 8000
+
+# Index your knowledge folder (available from v0.3)
+python scripts/index.py
+
+# Re-index all documents (available from v0.3)
+python scripts/reindex.py
+```
+
+---
+
+## Running Tests
+
+Run the full test suite:
+
+```bash
+pytest
+```
+
+Run only unit tests:
+
+```bash
+pytest tests/unit
+```
+
+Run with verbose output:
+
+```bash
+pytest -v
+```
+
+Run with coverage report:
+
+```bash
+pytest --cov=app --cov-report=html
+# Open htmlcov/index.html to view the report
+```
+
+---
+
+## Linting and Formatting
+
+```bash
+# Check for linting issues
+ruff check .
+
+# Auto-fix linting issues
+ruff check . --fix
+
+# Format code
+black .
+
+# Run both (same as pre-commit)
+ruff check . --fix && black .
+```
+
+---
+
+## Project Structure
+
+```
+knowledge-assistant/
+├── app/
+│   ├── agents/        # LangGraph agent and tool orchestration
+│   ├── api/           # FastAPI endpoints
+│   ├── config/        # Pydantic Settings (settings.py)
+│   ├── embeddings/    # Embedding generation
+│   ├── indexing/      # Document chunking and indexing
+│   ├── loaders/       # Document parsers (PDF, DOCX, Markdown, ...)
+│   ├── models/        # Domain models and schemas
+│   ├── prompts/       # LLM prompt templates
+│   ├── rag/           # RAG pipeline
+│   ├── search/        # Semantic and hybrid search
+│   ├── services/      # Application services
+│   ├── tools/         # Agent tools
+│   └── utils/         # Shared utilities (logger)
+├── knowledge/         # Local documents (not tracked by git)
+├── chroma/            # ChromaDB persistent storage (auto-generated)
+├── cache/logs/        # Application logs (auto-generated)
+├── tests/
+│   ├── unit/
+│   └── integration/
+├── scripts/
+├── docs/
+├── pyproject.toml
+└── .env.example
+```
+
+---
+
+## Development Roadmap
+
+| Release | Features                        | Status      |
+|---------|---------------------------------|-------------|
+| v0.1    | Project foundation              | ✅ Done      |
+| v0.2    | Document processing             | Not Started |
+| v0.3    | Embeddings + ChromaDB           | Not Started |
+| v0.4    | Semantic search                 | Not Started |
+| v0.5    | RAG pipeline                    | Not Started |
+| v0.6    | Local LLM integration           | Not Started |
+| v0.7    | AI Agent (LangGraph)            | Not Started |
+| v0.8    | Knowledge repository automation |
+| v0.9    | Internet search                 |
+| v1.0    | MVP complete                    |

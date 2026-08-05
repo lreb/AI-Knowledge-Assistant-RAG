@@ -1,0 +1,55 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+*.pyd
+.Python
+build/
+dist/
+*.egg-info/
+.eggs/
+*.egg
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Environment variables
+.env
+
+# IDE
+.vscode/settings.json
+.idea/
+*.swp
+*.swo
+
+# Testing & Coverage
+.pytest_cache/
+.coverage
+htmlcov/
+coverage.xml
+*.coveragerc
+
+# Ruff / Black cache
+.ruff_cache/
+
+# Logs
+cache/logs/
+*.log
+
+# ChromaDB persistent storage
+chroma/
+
+# Knowledge repository (local documents — not tracked)
+knowledge/
+
+# Cache
+cache/
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
