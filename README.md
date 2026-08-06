@@ -272,7 +272,7 @@ knowledge-assistant/
 | Release | Features                        | Status      |
 |---------|---------------------------------|-------------|
 | v0.1    | Project foundation              | ✅ Done      |
-| v0.2    | Document processing             | Not Started |
+| v0.2    | Document processing             | ✅ Done      |
 | v0.3    | Embeddings + ChromaDB           | Not Started |
 | v0.4    | Semantic search                 | Not Started |
 | v0.5    | RAG pipeline                    | Not Started |
