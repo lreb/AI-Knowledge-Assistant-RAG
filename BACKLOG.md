@@ -51,7 +51,7 @@ It should be considered the single source of truth for implementation priorities
 | -------- | ---------------------------- | -------- | ----------- |
 | EPIC-001 | Project Foundation           | P0       | ✅ Done      |
 | EPIC-002 | Document Processing          | P0       | ✅ Done      |
-| EPIC-003 | Embeddings & Vector Database | P0       | Not Started |
+| EPIC-003 | Embeddings & Vector Database | P0       | ✅ Done      |
 | EPIC-004 | Retrieval Pipeline (RAG)     | P0       | Not Started |
 | EPIC-005 | Local LLM Integration        | P0       | Not Started |
 | EPIC-006 | AI Agent                     | P1       | Not Started |
@@ -139,7 +139,7 @@ Acceptance Criteria
 
 ---
 
-# EPIC-003 — Embeddings & Vector Database
+# EPIC-003 — Embeddings & Vector Database ✅ Done
 
 ## Goal
 
@@ -147,22 +147,21 @@ Convert documents into searchable vectors.
 
 Features
 
-* Chunk generation
-* Embedding generation
-* ChromaDB integration
+* ✅ Text chunking with sliding window + overlap
+* ✅ Embedding generation via Ollama (nomic-embed-text)
+* ✅ ChromaDB persistent vector storage
+* ✅ Document indexer (load → chunk → embed → store)
 
-User Stories
-
-US-005
+**US-005** — Status: ✅ Done
 
 As a user, I want semantic search instead of keyword search.
 
 Acceptance Criteria
 
-* Embeddings generated
-* Metadata stored
-* Chunks indexed
-* Duplicate detection implemented
+* ✅ Embeddings generated
+* ✅ Metadata stored
+* ✅ Chunks indexed
+* ✅ Duplicate detection implemented (upsert by deterministic ID)
 
 ---
 
@@ -507,7 +506,7 @@ The MVP must support:
 | ------- | ------------------------------- | ----------- |
 | v0.1    | Project foundation              | ✅ Done      |
 | v0.2    | Document processing             | ✅ Done      |
-| v0.3    | Embeddings + ChromaDB           | Not Started |
+| v0.3    | Embeddings + ChromaDB           | ✅ Done      |
 | v0.4    | Semantic search                 | Not Started |
 | v0.5    | RAG pipeline                    | Not Started |
 | v0.6    | Local LLM integration           | Not Started |
