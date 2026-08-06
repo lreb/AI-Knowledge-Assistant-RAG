@@ -173,17 +173,19 @@ knowledge/
 
 ## Running the Application
 
-> **Note:** The API and indexing pipeline are implemented in upcoming releases (v0.2–v0.6). The commands below will be available once those phases are complete.
+> **Note:** The API is implemented in upcoming releases (v0.6). The indexing script is available from v0.3 (see below).
 
 ```bash
+# Index your knowledge folder
+python -c "
+from pathlib import Path
+from app.indexing.indexer import DocumentIndexer
+summary = DocumentIndexer().index_directory(Path('knowledge'))
+print(summary)
+"
+
 # Start the FastAPI server (available from v0.6)
 uvicorn app.api.main:app --reload --port 8000
-
-# Index your knowledge folder (available from v0.3)
-python scripts/index.py
-
-# Re-index all documents (available from v0.3)
-python scripts/reindex.py
 ```
 
 ---
@@ -273,7 +275,7 @@ knowledge-assistant/
 |---------|---------------------------------|-------------|
 | v0.1    | Project foundation              | ✅ Done      |
 | v0.2    | Document processing             | ✅ Done      |
-| v0.3    | Embeddings + ChromaDB           | Not Started |
+| v0.3    | Embeddings + ChromaDB           | ✅ Done      |
 | v0.4    | Semantic search                 | Not Started |
 | v0.5    | RAG pipeline                    | Not Started |
 | v0.6    | Local LLM integration           | Not Started |
