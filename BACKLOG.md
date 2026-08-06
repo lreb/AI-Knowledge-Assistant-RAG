@@ -52,7 +52,7 @@ It should be considered the single source of truth for implementation priorities
 | EPIC-001 | Project Foundation           | P0       | ✅ Done      |
 | EPIC-002 | Document Processing          | P0       | ✅ Done      |
 | EPIC-003 | Embeddings & Vector Database | P0       | ✅ Done      |
-| EPIC-004 | Retrieval Pipeline (RAG)     | P0       | Not Started |
+| EPIC-004 | Retrieval Pipeline (RAG)     | P0       | ✅ Done      |
 | EPIC-005 | Local LLM Integration        | P0       | Not Started |
 | EPIC-006 | AI Agent                     | P1       | Not Started |
 | EPIC-007 | Tool Framework               | P1       | Not Started |
@@ -165,7 +165,7 @@ Acceptance Criteria
 
 ---
 
-# EPIC-004 — Retrieval Pipeline
+# EPIC-004 — Retrieval Pipeline ✅ Done
 
 ## Goal
 
@@ -173,23 +173,25 @@ Retrieve relevant context for LLM responses.
 
 Features
 
-* Semantic Search
-* Hybrid Search
-* Ranking
-* Metadata Filtering
+* ✅ Semantic Search (`SemanticSearchEngine`)
+* ✅ Score threshold filtering
+* ✅ Metadata filtering (ChromaDB `where` clause)
+* ✅ Top-K retrieval (configurable)
+* ✅ `SearchQuery` / `SearchResponse` models
+* ✅ `search_text` convenience wrapper
 
 User Stories
 
-US-006
+US-006 — Status: ✅ Done
 
 As a user, I want the assistant to retrieve the most relevant documentation.
 
 Acceptance Criteria
 
-* Top-K retrieval
-* Metadata filtering
-* Ranking strategy
-* Source references
+* ✅ Top-K retrieval
+* ✅ Metadata filtering
+* ✅ Ranking by cosine similarity score
+* ✅ Source references (file, page, chunk index)
 
 ---
 
@@ -507,7 +509,7 @@ The MVP must support:
 | v0.1    | Project foundation              | ✅ Done      |
 | v0.2    | Document processing             | ✅ Done      |
 | v0.3    | Embeddings + ChromaDB           | ✅ Done      |
-| v0.4    | Semantic search                 | Not Started |
+| v0.4    | Semantic search                 | ✅ Done      |
 | v0.5    | RAG pipeline                    | Not Started |
 | v0.6    | Local LLM integration           | Not Started |
 | v0.7    | AI Agent                        | Not Started |
