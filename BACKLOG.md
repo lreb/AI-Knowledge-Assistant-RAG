@@ -53,7 +53,7 @@ It should be considered the single source of truth for implementation priorities
 | EPIC-002 | Document Processing          | P0       | ✅ Done      |
 | EPIC-003 | Embeddings & Vector Database | P0       | ✅ Done      |
 | EPIC-004 | Retrieval Pipeline (RAG)     | P0       | ✅ Done      |
-| EPIC-005 | Local LLM Integration        | P0       | Not Started |
+| EPIC-005 | Local LLM Integration        | P0       | ✅ Done      |
 | EPIC-006 | AI Agent                     | P1       | Not Started |
 | EPIC-007 | Tool Framework               | P1       | Not Started |
 | EPIC-008 | Knowledge Repository         | P1       | Not Started |
@@ -195,7 +195,7 @@ Acceptance Criteria
 
 ---
 
-# EPIC-005 — Local LLM Integration
+# EPIC-005 — Local LLM Integration ✅ Done
 
 ## Goal
 
@@ -203,22 +203,24 @@ Generate answers using local models.
 
 Features
 
-* Ollama integration
-* Prompt templates
-* Streaming responses
+* ✅ Ollama LLM client (`OllamaLLMClient`) — generate + streaming
+* ✅ RAG prompt builder (`RAGPromptBuilder`) — system + context + citations
+* ✅ RAG pipeline (`RAGPipeline`) — retrieve → prompt → LLM → `RAGResponse`
+* ✅ Streaming support via `answer_stream`
+* ✅ Source deduplication and citation extraction (`CitedSource`)
 
 User Stories
 
-US-007
+US-007 — Status: ✅ Done
 
 As a user, I want answers generated completely offline.
 
 Acceptance Criteria
 
-* Qwen3 integrated
-* Streaming enabled
-* Prompt templates created
-* Context management implemented
+* ✅ Qwen3 integrated via Ollama
+* ✅ Streaming enabled
+* ✅ Prompt templates created
+* ✅ Context management implemented (top-K retrieval + score threshold)
 
 ---
 
@@ -510,7 +512,7 @@ The MVP must support:
 | v0.2    | Document processing             | ✅ Done      |
 | v0.3    | Embeddings + ChromaDB           | ✅ Done      |
 | v0.4    | Semantic search                 | ✅ Done      |
-| v0.5    | RAG pipeline                    | Not Started |
+| v0.5    | RAG pipeline                    | ✅ Done      |
 | v0.6    | Local LLM integration           | Not Started |
 | v0.7    | AI Agent                        | Not Started |
 | v0.8    | Knowledge repository automation | Not Started |

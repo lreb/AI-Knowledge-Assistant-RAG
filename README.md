@@ -193,6 +193,16 @@ for r in response.results:
     print(f'[{r.score:.2f}] {r.file_name} p.{r.page} — {r.text[:80]}')
 "
 
+# Ask a question using the RAG pipeline (available from v0.5)
+python -c "
+from app.rag.pipeline import RAGPipeline
+pipeline = RAGPipeline()
+result = pipeline.answer('What does fault code P0500 mean on a Toyota Tacoma?')
+print(result.answer)
+for src in result.sources:
+    print(f'  - {src.file_name}, page {src.page}')
+"
+
 # Start the FastAPI server (available from v0.6)
 uvicorn app.api.main:app --reload --port 8000
 ```
@@ -296,7 +306,7 @@ knowledge-assistant/
 | v0.2    | Document processing             | ✅ Done      |
 | v0.3    | Embeddings + ChromaDB           | ✅ Done      |
 | v0.4    | Semantic search                 | ✅ Done      |
-| v0.5    | RAG pipeline                    | Not Started |
+| v0.5    | RAG pipeline                    | ✅ Done      |
 | v0.6    | Local LLM integration           | Not Started |
 | v0.7    | AI Agent (LangGraph)            | Not Started |
 | v0.8    | Knowledge repository automation |
