@@ -3,6 +3,8 @@ from dataclasses import dataclass, field
 
 from app.services.vector_store import SearchResult
 
+FilterValue = str | int | float | bool
+
 
 @dataclass
 class SearchQuery:
@@ -13,7 +15,7 @@ class SearchQuery:
     # Minimum cosine similarity [0–1]. Results below this are dropped.
     score_threshold: float = 0.0
     # Optional ChromaDB `where` filter (e.g. {"file_name": "manual.pdf"}).
-    filters: dict = field(default_factory=dict)
+    filters: dict[str, FilterValue] = field(default_factory=dict)
 
 
 @dataclass

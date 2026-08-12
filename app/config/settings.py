@@ -36,6 +36,15 @@ class Settings(BaseSettings):
     # Retrieval
     top_k: int = 5
 
+    # LLM timeouts (seconds) — increase if the local model is slow to respond
+    llm_timeout_connect: float = 5.0
+    llm_timeout_read: float = 300.0
+    llm_timeout_write: float = 30.0
+
+    # API server
+    api_host: str = "0.0.0.0"
+    api_port: int = 8000
+
     # Logging
     log_level: str = "INFO"
     log_dir: str = str(BASE_DIR / "cache" / "logs")

@@ -1,4 +1,5 @@
 """Ollama LLM client — generate and stream answers from a local model."""
+import json
 from collections.abc import Iterator
 from typing import Protocol
 
@@ -7,7 +8,14 @@ import httpx
 from app.config.settings import settings
 from app.utils.logger import logger
 
-_TIMEOUT = httpx.Timeout(connect=5.0, read=300.0, write=30.0, pool=5.0)
+
+def _build_timeout() -> httpx.Timeout:
+    return httpx.Timeout(
+        connect=settings.llm_timeout_connect,
+        read=settings.llm_timeout_read,
+        write=settings.llm_timeout_write,
+        pool=5.0,
+    )
 
 
 class LLMClientProtocol(Protocol):
@@ -32,7 +40,7 @@ class OllamaLLMClient:
             response = httpx.post(
                 self._generate_url,
                 json={"model": self._model, "prompt": prompt, "stream": False},
-                timeout=_TIMEOUT,
+                timeout=_build_timeout(),
             )
             response.raise_for_status()
             return response.json()["response"]
@@ -53,13 +61,12 @@ class OllamaLLMClient:
                 "POST",
                 self._generate_url,
                 json={"model": self._model, "prompt": prompt, "stream": True},
-                timeout=_TIMEOUT,
+                timeout=_build_timeout(),
             ) as response:
                 response.raise_for_status()
                 for line in response.iter_lines():
                     if not line:
                         continue
-                    import json
                     chunk = json.loads(line)
                     token = chunk.get("response", "")
                     if token:

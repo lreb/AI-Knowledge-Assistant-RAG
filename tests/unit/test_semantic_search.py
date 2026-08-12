@@ -117,6 +117,23 @@ def test_search_forwards_filters_to_store() -> None:
     assert kwargs["where"] == {"file_name": "manual.pdf"}
 
 
+def test_search_converts_multi_key_filters_to_and_where() -> None:
+    engine = _make_engine()
+    engine.search(
+        SearchQuery(
+            query="q",
+            filters={"file_name": "manual.pdf", "page": 10},
+        )
+    )
+    _, kwargs = engine._store.query.call_args
+    assert kwargs["where"] == {
+        "$and": [
+            {"file_name": "manual.pdf"},
+            {"page": 10},
+        ]
+    }
+
+
 def test_search_passes_none_where_when_no_filters() -> None:
     engine = _make_engine()
     engine.search(SearchQuery(query="q", filters={}))

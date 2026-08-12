@@ -53,7 +53,7 @@ It should be considered the single source of truth for implementation priorities
 | EPIC-002 | Document Processing          | P0       | ✅ Done      |
 | EPIC-003 | Embeddings & Vector Database | P0       | ✅ Done      |
 | EPIC-004 | Retrieval Pipeline (RAG)     | P0       | ✅ Done      |
-| EPIC-005 | Local LLM Integration        | P0       | ✅ Done      |
+| EPIC-005 | Local LLM Integration + API  | P0       | ✅ Done      |
 | EPIC-006 | AI Agent                     | P1       | Not Started |
 | EPIC-007 | Tool Framework               | P1       | Not Started |
 | EPIC-008 | Knowledge Repository         | P1       | Not Started |
@@ -208,6 +208,8 @@ Features
 * ✅ RAG pipeline (`RAGPipeline`) — retrieve → prompt → LLM → `RAGResponse`
 * ✅ Streaming support via `answer_stream`
 * ✅ Source deduplication and citation extraction (`CitedSource`)
+* ✅ FastAPI REST API (`app/api/main.py`) — `GET /health`, `POST /api/v1/ask`, `POST /api/v1/ask/stream`, `POST /api/v1/search`, `POST /api/v1/index`
+* ✅ Configurable LLM timeouts via settings (`LLM_TIMEOUT_READ`, etc.)
 
 User Stories
 
@@ -221,6 +223,8 @@ Acceptance Criteria
 * ✅ Streaming enabled
 * ✅ Prompt templates created
 * ✅ Context management implemented (top-K retrieval + score threshold)
+* ✅ REST API implemented (FastAPI — health, ask, stream, search, index)
+* ✅ LLM timeouts configurable via environment variables
 
 ---
 
@@ -513,7 +517,7 @@ The MVP must support:
 | v0.3    | Embeddings + ChromaDB           | ✅ Done      |
 | v0.4    | Semantic search                 | ✅ Done      |
 | v0.5    | RAG pipeline                    | ✅ Done      |
-| v0.6    | Local LLM integration           | Not Started |
+| v0.6    | Local LLM integration           | ✅ Done      |
 | v0.7    | AI Agent                        | Not Started |
 | v0.8    | Knowledge repository automation | Not Started |
 | v0.9    | Internet search integration     | Not Started |

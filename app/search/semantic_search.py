@@ -8,6 +8,20 @@ from app.services.vector_store import SearchResult, VectorStore
 from app.utils.logger import logger
 
 
+def _to_chroma_where(filters: dict | None) -> dict | None:
+    """Normalize user filters into a valid ChromaDB where-clause.
+
+    Chroma accepts either a single field mapping (e.g. {"file_name": "x.pdf"})
+    or a logical operator object. If multiple plain key/value filters are provided,
+    convert them into an explicit $and expression.
+    """
+    if not filters:
+        return None
+    if len(filters) == 1:
+        return filters
+    return {"$and": [{k: v} for k, v in filters.items()]}
+
+
 class SemanticSearchEngine:
     """Convert a natural-language query into an embedding, search ChromaDB,
     and return ranked, threshold-filtered results."""
@@ -42,7 +56,7 @@ class SemanticSearchEngine:
         raw_results: list[SearchResult] = self._store.query(
             query_embedding=embedding,
             n_results=top_k,
-            where=query.filters or None,
+            where=_to_chroma_where(query.filters),
         )
 
         # Apply minimum-similarity threshold.
